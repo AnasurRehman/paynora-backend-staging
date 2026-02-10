@@ -6,26 +6,16 @@ import privateRoutes from "./routes/privateRoutes.js";
 import { connectDB } from "./config/db.js";
 
 dotenv.config();
-// await connectDB();
-// const app = express();
-
-// app.use(cors(corsOptions));
-// app.use(json());
-
-// app.use("/api/pub", authRoutes);
-// app.use("/api/pvt", privateRoutes);
-
-// const PORT = process.env.PORT || 5000;
-// app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-
 const startServer = async () => {
   try {
     await connectDB();
 
     const app = express();
 
+    const allowedOrigins = process.env.ALLOWED_ORIGINS.split(",");
+
     const corsOptions = {
-      origin: ["http://localhost:3000", "http://localhost:5173"],
+      origin: allowedOrigins,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization"],
       credentials: true, // only if you use cookies or auth headers
