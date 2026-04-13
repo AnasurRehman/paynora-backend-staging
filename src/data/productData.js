@@ -44,15 +44,25 @@ const GetProductById = async (ProductID) => {
   }
 };
 
-const CreateProduct = async (Name, Description, SKU, ClientID, CreatedBy) => {
+const CreateProduct = async (
+  Name,
+  Description,
+  SKU,
+  ClientID,
+  CreatedBy,
+  Brand,
+  Category,
+) => {
   try {
-    const query = `SELECT create_product($1, $2, $3, $4, $5) AS NewProduct`;
+    const query = `SELECT create_product($1, $2, $3, $4, $5, $6, $7) AS NewProduct`;
     const result = await ExecuteQuery(query, [
       Name,
       Description,
       SKU,
       ClientID,
       CreatedBy,
+      Brand,
+      Category,
     ]);
     return result.rows[0]?.newproduct;
   } catch (error) {
@@ -68,9 +78,11 @@ const UpdateProduct = async (
   SKU,
   ModifiedBy,
   ClientID,
+  Brand,
+  Category,
 ) => {
   try {
-    const query = `SELECT update_product($1, $2, $3, $4, $5, $6) AS UpdatedProduct`;
+    const query = `SELECT update_product($1, $2, $3, $4, $5, $6, $7, $8) AS UpdatedProduct`;
     const result = await ExecuteQuery(query, [
       ProductID,
       Name,
@@ -78,6 +90,8 @@ const UpdateProduct = async (
       SKU,
       ModifiedBy,
       ClientID,
+      Brand,
+      Category,
     ]);
     return result.rows[0]?.updatedproduct;
   } catch (error) {

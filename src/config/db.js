@@ -1,7 +1,13 @@
-import { Pool } from "pg";
 import dotenv from "dotenv";
+import path from "path";
+import { Pool } from "pg";
 
-dotenv.config();
+// const envFile = `.env.${process.env.NODE_ENV || "development"}`;
+
+dotenv.config({
+  path: path.resolve(process.cwd(), ".env.development"),
+});
+console.log("Loaded DB_PORT:", process.env.DB_PORT);
 
 const pool = new Pool({
   host: process.env.DB_HOST,
@@ -21,7 +27,7 @@ export const connectDB = async () => {
     console.log("✅ PostgreSQL connected successfully");
     client.release();
   } catch (err) {
-    console.error("❌ Database connection failed:", err.message);
+    console.error("❌ Database connection failed:", err);
     process.exit(1); // Stop server if DB is down
   }
 };

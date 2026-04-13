@@ -7,7 +7,7 @@ const getAllPurchaseOrders = async (req, res) => {
       return res.status(200).json({
         Status: true,
         Data: results?.[0]?.purchaseorders?.Data,
-        COunt: results?.[0]?.purchaseorders?.Count,
+        Count: results?.[0]?.purchaseorders?.Count,
         Message: "Purchase order fetched successfully",
       });
     } else {
@@ -32,13 +32,14 @@ const createPurchaseOrder = async (req, res) => {
       SupplierID,
       ExpectedDate,
       TotalAmount,
-      OrderDetails
+      OrderDetails,
     );
 
     if (result?.Status) {
       return res.status(201).json({
         Data: result.Data,
         Status: true,
+        PurchaseOrderID: result.PurchaseOrderID,
         Message: result.Message,
       });
     } else {
@@ -59,9 +60,8 @@ const getPurchaseOrderById = async (req, res) => {
         .status(400)
         .json({ Message: "Purchase Order ID is required", Status: false });
     }
-    const result = await purchaseOrderData.GetPurchaseOrderById(
-      purchaseOrderId
-    );
+    const result =
+      await purchaseOrderData.GetPurchaseOrderById(purchaseOrderId);
     if (result?.Status) {
       return res.status(200).json({
         Data: result.Data,
@@ -89,7 +89,7 @@ const updatePurchaseOrder = async (req, res) => {
   }
   const result = await purchaseOrderData.UpdatePurchaseOrderStatus(
     PurchaseOrderId,
-    Status
+    Status,
   );
   if (result?.Status) {
     return res.status(200).json({
@@ -120,7 +120,7 @@ const receivePurchaseOrder = async (req, res) => {
       purchaseOrderId,
       OrderDetails,
       SupplierID,
-      BranchID
+      BranchID,
     );
     if (result?.Status) {
       return res.status(200).json({

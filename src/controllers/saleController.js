@@ -25,6 +25,7 @@ const createSale = async (req, res) => {
       return res.status(201).json({
         Status: result.Status,
         Message: "Sale created successfully",
+        SaleId: result.SalesOrderID,
       });
     } else {
       return res

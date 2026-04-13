@@ -7,6 +7,8 @@ import accountRoutes from "./accountRoutes.js";
 import saleRoutes from "./saleRoutes.js";
 import customerRoutes from "./customerRoutes.js";
 import branchRoutes from "./branchRoutes.js";
+import brandRoutes from "./brandRoutes.js";
+import categoryRoutes from "./categoryRoutes.js";
 
 const router = Router();
 
@@ -32,5 +34,9 @@ router.use("/customers", customerRoutes);
 
 //branch routes
 router.use("/branches", branchRoutes);
+
+router.use("/brand", brandRoutes);
+
+router.use("/category", categoryRoutes);
 
 export default router;

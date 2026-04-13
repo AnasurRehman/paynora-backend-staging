@@ -131,7 +131,9 @@ const deleteSupplier = async (req, res) => {
       .json({ Status: result.Status, Message: result.Message });
   } catch (error) {
     console.error("Error deleting supplier:", error);
-    return res.status(500).json({ Message: "Server error", Status: false });
+    return res
+      .status(500)
+      .json({ Message: "Cannot delete supplier", Status: false });
   }
 };
 

@@ -24,10 +24,12 @@ const getAllProducts = async (req, res) => {
 const createProduct = async (req, res) => {
   // Logic to create a new product
   const { ClientID, Name: CreatedBy } = req.user;
-  const { Name, Description, SKU } = req.body;
+  const { Name, Description, SKU, Brand, Category } = req.body;
 
-  if (!Name) {
-    return res.status(400).json({ Message: "Name is required", Status: false });
+  if (!Name || !Brand || !Category) {
+    return res
+      .status(400)
+      .json({ Message: "Incomplete parameters", Status: false });
   }
 
   try {
@@ -37,6 +39,8 @@ const createProduct = async (req, res) => {
       SKU,
       ClientID,
       CreatedBy,
+      Brand,
+      Category,
     );
 
     if (newProduct?.Status) {
@@ -79,7 +83,7 @@ const getProductById = async (req, res) => {
 const updateProduct = async (req, res) => {
   const { ClientID, Name: ModifiedBy } = req.user;
   const { productId } = req.params;
-  const { Name, Description, SKU } = req.body;
+  const { Name, Description, SKU, Brand, Category } = req.body;
 
   if (!productId) {
     return res
@@ -87,8 +91,10 @@ const updateProduct = async (req, res) => {
       .json({ Message: "Product ID is required", Status: false });
   }
 
-  if (!Name) {
-    return res.status(400).json({ Message: "Name is required", Status: false });
+  if (!Name || !Brand || !Category) {
+    return res
+      .status(400)
+      .json({ Message: "Incomplete parameters", Status: false });
   }
 
   try {
@@ -99,6 +105,8 @@ const updateProduct = async (req, res) => {
       SKU,
       ModifiedBy,
       ClientID,
+      Brand,
+      Category,
     );
 
     if (updatedProduct?.Status) {
