@@ -38,7 +38,6 @@ const GetAllBrands = async (req) => {
     `SELECT get_all_brands($1, $2, $3, $4, $5, $6, $7)`,
     [clientId, BrandName, CreatedOn, Limit, Offset, SortBy, SortOrder],
   );
-  console.log(result.rows[0]);
   return result.rows[0];
 };
 

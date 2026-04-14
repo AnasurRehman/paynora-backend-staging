@@ -37,10 +37,8 @@ const UpdateCategory = async (
 };
 
 // ❌ Delete Category
-const DeleteCategory = async (req, res) => {
+const DeleteCategory = async (categoryId) => {
   try {
-    const { categoryId } = req.params;
-
     const result = await ExecuteQuery(`SELECT delete_category($1)`, [
       categoryId,
     ]);
@@ -62,7 +60,6 @@ const GetAllCategories = async (req) => {
     `SELECT get_all_categories($1, $2, $3, $4, $5, $6, $7)`,
     [clientId, CategoryName, ParentName, Limit, Offset, SortBy, SortOrder],
   );
-  console.log(result.rows[0]);
   return result.rows[0];
 };
 
