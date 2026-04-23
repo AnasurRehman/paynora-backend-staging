@@ -84,14 +84,14 @@ const UpdateProduct = async (
   try {
     const query = `SELECT update_product($1, $2, $3, $4, $5, $6, $7, $8) AS UpdatedProduct`;
     const result = await ExecuteQuery(query, [
-      ProductID,
+      Number(ProductID),
       Name,
-      Description,
-      SKU,
       ModifiedBy,
       ClientID,
       Brand,
       Category,
+      Description ?? null,
+      SKU ?? null,
     ]);
     return result.rows[0]?.updatedproduct;
   } catch (error) {
