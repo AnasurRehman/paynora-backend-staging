@@ -109,9 +109,10 @@ const PayInstallment = async (
   EmployeeID,
   amountPaid,
   installmentPlanId,
+  PaidOn,
 ) => {
   try {
-    const query = `SELECT create_payment($1,$2,$3,$4,$5,$6,$7,$8,$9)`;
+    const query = `SELECT create_payment($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`;
     const params = [
       "IN",
       "CUSTOMER",
@@ -122,6 +123,7 @@ const PayInstallment = async (
       "TILL",
       BranchID,
       EmployeeID,
+      PaidOn || null,
     ];
 
     const result = await ExecuteQuery(query, params);

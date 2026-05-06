@@ -46,7 +46,7 @@ const payInstallment = async (req, res) => {
   try {
     const { customerId } = req.params;
     const { BranchID, EmployeeID } = req.user;
-    const { amountPaid, installmentPlanId } = req.body;
+    const { amountPaid, installmentPlanId, PaidOn } = req.body;
 
     const result = await customerData.PayInstallment(
       customerId,
@@ -54,6 +54,7 @@ const payInstallment = async (req, res) => {
       EmployeeID,
       amountPaid,
       installmentPlanId,
+      PaidOn,
     );
 
     if (result) {

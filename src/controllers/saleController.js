@@ -11,6 +11,11 @@ const createSale = async (req, res) => {
         .json({ Status: false, Message: "Incomplete Parameters" });
     }
 
+    const fullName =
+      `${req.user?.FirstName || ""} ${req.user?.LastName || ""}`.trim() ||
+      req.user?.name ||
+      "System";
+
     const result = await saleData.CreateSale(
       customer,
       BranchID,
@@ -19,6 +24,7 @@ const createSale = async (req, res) => {
       items,
       installment,
       guarantor,
+      fullName,
     );
 
     if (result?.Status) {
